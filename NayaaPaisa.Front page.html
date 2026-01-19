@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Showcase</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+.np-homepage * {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f3f3;
+}
+
+/* ================= SLIDER ================= */
+.hero-slider {
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f46d38, #ff4b2b, #f9d423);
+    overflow: hidden;
+}
+
+/* SALE container */
+.sale-text {
+    font-size: 160px;
+    font-weight: 1200;
+    letter-spacing: 10px;
+    display: inline-flex;
+    animation: zoomSale 0.8s ease-in-out forwards;
+    animation-delay: 2.2s;
+    transform: scale(0.7);
+}
+
+/* Individual letters */
+.sale-text span {
+    opacity: 0;
+    transform: translateY(40px) scale(0.8);
+    background: linear-gradient(90deg, #14e541, #e417a3, #0f61d3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: letterIn 0.5s ease forwards;
+    animation-delay: calc(var(--i) * 0.4s);
+}
+
+/* Subtitle */
+.hero-text {
+    margin-top: 15px;
+    font-size: 24px;
+    color: #fff;
+    opacity: 0;
+    animation: fadeText 0.6s ease forwards;
+    animation-delay: 2.8s;
+}
+
+/* Letter entrance */
+@keyframes letterIn {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Zoom whole SALE */
+@keyframes zoomSale {
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Subtitle fade */
+@keyframes fadeText {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .sale-text {
+        font-size: 60px;
+        letter-spacing: 6px;
+    }
+}
+
+
+/* ================= CATEGORY BAR ================= */
+.category-bar {
+    background: #fff;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.category-btn {
+    padding: 10px 22px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    background: #e0e0e0;
+    font-size: 15px;
+}
+
+.category-btn.active {
+    background: #ff9900;
+    color: #fff;
+}
+
+/* ================= PRODUCTS ================= */
+.products {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.product img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+
+    border: 1.5px solid #B98E18;   /* image border */
+    border-radius: 8px;         /* rounded corners */
+    padding: 6px;               /* space between image & border */
+    background: #fff;           /* clean background */
+}
+
+/* FORCE homepage product price green and smaller */
+.np-homepage .product .product-price {
+    color: #28a745 !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+}
+
+/* Reduce product title size */
+.np-homepage .product h4 {
+    font-size: 10px !important;
+    margin: 6px 0 !important;
+}
+
+/* Reduce product description (if any) */
+.np-homepage .product p {
+    font-size: 10px !important;
+    color: #555 !important;
+}
+
+
+
+
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: crimson;
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+}
+.refer-section {
+    padding: 50px 30px;
+    background: #f8f9fb;
+    text-align: center;
+}
+
+.refer-section h2 {
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.refer-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.refer-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.refer-card:hover {
+    transform: translateY(-8px);
+}
+
+.refer-card img {
+    width: 70px;
+    margin-bottom: 15px;
+}
+
+.refer-card h3 {
+    margin-bottom: 10px;
+}
+
+.refer-card p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.refer-card button {
+    background: #ff9900;
+    border: none;
+    padding: 10px 18px;
+    color: white;
+    font-size: 14px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.refer-card button:hover {
+    background: #e68900;
+}
+.shop-more-wrapper {
+    display: none;
+    text-align: center;
+    margin: 40px 0;
+}
+
+.shop-more-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: #ff9900;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.shop-more-btn:hover {
+    background: #e68900;
+    transform: translateY(-2px);
+}
+
+.refer-btn {
+    display: inline-block;
+    background: #ff9900;
+    padding: 10px 18px;
+    color: white;
+    font-size: 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.refer-btn:hover {
+    background: #e68900;
+}
+/* Prevent homepage CSS from affecting WooCommerce pages */
+.woocommerce .price,
+.woocommerce p,
+.woocommerce h1,
+.woocommerce h2,
+.woocommerce h3 {
+    font-size: inherit !important;
+}
+
+</style>
+</head>
+
+<body>
+<div class="np-homepage"></div>
+<!-- HERO SLIDER -->
+<div class="hero-slider">
+    <div class="slide active">
+        <div class="sale-text">
+            <span style="--i:1">S</span>
+            <span style="--i:2">A</span>
+            <span style="--i:3">L</span>
+            <span style="--i:4">E</span>
+        </div>
+        <div class="hero-text">Discover the Best Deals</div>
+    </div>
+</div>
+ </div>
+
+<!-- CATEGORY FILTER -->
+<div class="category-bar">
+<button class="category-btn active" data-type="all" onclick="filterProducts('all', this)">All</button>
+<button class="category-btn" data-type="new" onclick="filterProducts('new', this)">New</button>
+<button class="category-btn" data-type="unsold" onclick="filterProducts('unsold', this)">Unsold</button>
+<button class="category-btn" data-type="used" onclick="filterProducts('used', this)">Used</button>
+
+</div>
+
+<!-- PRODUCTS -->
+ <!-- PRODUCTS 1st ROW -->
+<div class="products">
+    <div class="product" data-type="used">
+        <span class="badge">Used</span>
+        <a href="https://demo.nayaapaisa.com/product/crop-top-t-shirt/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/12/Untitled-design-7-e1766047600530.jpg">
+        </a>
+        <h4>Sealer Machine</h4>
+        <p class="price">₹99</p>
+        
+    </div>
+
+    <div class="product" data-type="unsold">
+        <span class="badge">unsold</span>
+        <a href="https://demo.nayaapaisa.com/product/electrical-face-plate/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/12/Untitled-design-1.jpg">
+    </a>
+        <h4>Electrical Socket</h4>
+        <p class="price">₹164</p>
+    </div>
+
+    <div class="product" data-type="new">
+        <span class="badge">new</span>
+        <a href="https://demo.nayaapaisa.com/product/crop-top-t-shirt/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/09/f4a28ad7bf93d712966edc29fe6073a6-1.jpg" alt="Smartphone">
+    </a>
+        <h4>T-Shirt</h4>
+        <p class="price">₹1400</p>
+    </div>
+
+    <div class="product" data-type="used">
+        <span class="badge">Used</span>
+        <a href="https://demo.nayaapaisa.com/product/fan/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/12/Untitled-design-6-e1766050384105.jpg">
+        </a>
+        <h4>Fan</h4>
+        <p class="price">₹500</p>
+    </div>
+
+    <div class="product" data-type="unsold">
+        <span class="badge">unsold</span>
+        <a href="https://demo.nayaapaisa.com/product/regular-plate-for-switch-boardfour-switch/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-16-at-9.34.14-PM-2-e1767351348180.jpeg">
+    </a>
+        <h4>Switch Board</h4>
+        <p class="price">₹37</p>
+    </div>
+<!-- PRODUCTS 2nd ROW --> 
+    <div class="product" data-type="new">
+        <span class="badge">new</span>
+        <a href="https://demo.nayaapaisa.com/product-category/men/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/09/hudson-Beige-Denim-Shacket-1.jpeg" alt="Smartphone">
+    </a>
+        <h4>Hudson Beige Denim Shacket</h4>
+        <p class="price">₹4000</p>
+    </div>
+    <div class="product" data-type="used">
+        <span class="badge">Used</span>
+        <a href="https://demo.nayaapaisa.com/product/kitchen-weight-machine/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/12/Untitled-design-8-2-e1766050130673.jpg">
+        </a>
+        <h4>Kitchen Weight Machine</h4>
+        <p class="price">₹149</p>
+    </div>
+
+    <div class="product" data-type="unsold">
+        <span class="badge">unsold</span>
+        <a href="https://demo.nayaapaisa.com/product/roma-switch-plate-4-modularset-of-5/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/12/Untitled-design3-e1765946863326.jpg">
+    </a>
+        <h4>Roma Switch Plate 4 Modular</h4>
+        <p class="price">₹499</p>
+    </div>
+
+    <div class="product" data-type="new">
+        <span class="badge">new</span>
+        <a href="https://demo.nayaapaisa.com/product/slim-fit-casual-dress/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/09/3e8f91b904fd58cc1aa6b87df0500142-1.jpg" alt="Smartphone">
+    </a>
+        <h4>Slim Fit Casual Dress</h4>
+        <p class="price">₹2699</p>
+    </div>
+    <div class="product" data-type="used">
+        <span class="badge">Used</span>
+        <a href="https://demo.nayaapaisa.com/product/coffee-cups/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-22-at-2.39.34-PM.jpeg">
+        </a>
+        <h4>Coffee Cups</h4>
+        <p class="price">₹412</p>
+    </div>
+<!-- PRODUCTS 3nd ROW --> 
+    <div class="product" data-type="unsold">
+        <span class="badge">unsold</span>
+        <a href="https://demo.nayaapaisa.com/product/crop-top-t-shirt/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/12/Untitled-design-11.jpg">
+    </a>
+        <h4>Computer Socket</h4>
+        <p class="price">₹210</p>
+    </div>
+
+    <div class="product" data-type="new">
+        <span class="badge">new</span>
+        <a href="https://demo.nayaapaisa.com/product/ysl-black-opium-eau-de-parfum/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/09/152042_1a91881b293c29b2d30498586c14761a_black-opium-eau-de-parfum-extreme-1.jpg" alt="Smartphone">
+    </a>
+        <h4>Perfume</h4>
+        <p class="price">₹7800</p>
+    </div>
+    <div class="product" data-type="used">
+        <span class="badge">Used</span>
+        <a href="https://demo.nayaapaisa.com/product/electric-kettle/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/12/Untitled-design-5-1.jpg">
+        </a>
+        <h4>Electric Kettle</h4>
+        <p class="price">₹349</p>
+    </div>
+
+    <div class="product" data-type="unsold">
+        <span class="badge">unsold</span>
+        <a href="https://demo.nayaapaisa.com/product/anchor-roma-electrical-switch/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/12/Untitled-design-3.jpg">
+    </a>
+        <h4>Anchor Roma electrical Switch</h4>
+        <p class="price">₹349</p>
+    </div>
+
+    <div class="product" data-type="new">
+        <span class="badge">new</span>
+        <a href="https://demo.nayaapaisa.com/product/jabra-elite-75t-wireless-earbuds/">
+        <img src="https://demo.nayaapaisa.com/wp-content/uploads/2025/09/jabra-elite-75t-1-1.webp" alt="Smartphone">
+    </a>
+        <h4>Jabra Elite 75t (Wireless Earbuds)</h4>
+        <p class="price">₹9999</p>
+    </div>
+</div>
+<!-- SHOP MORE BUTTON -->
+<div id="shopMoreWrapper" class="shop-more-wrapper">
+    <a id="shopMoreLink" href="#" class="shop-more-btn">Shop More →</a>
+</div>
+
+<!-- REFER & EARN SECTION -->
+<div class="refer-section">
+    <h2>Earn More with Us</h2>
+
+    <div class="refer-cards">
+
+        <div class="refer-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/921/921347.png">
+            <h3>Refer & Earn</h3>
+            <p>Invite your friends using your NP referral code. When your friend makes a successful purchase, you earn ₹500 discount rewards, and your friend gets ₹100 off by using your code..</p>
+            <p>
+                * This is applicable only when Nayaapaisa website is officially launched.
+            </p>
+                 <a href="https://demo.nayaapaisa.com/my-account-2/np-refferals/" class="refer-btn">
+        Invite Now
+    </a>
+        </div>
+
+        <div class="refer-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2331/2331970.png">
+            <h3>Become a Vendor</h3>
+            <p>Sell your own products on NP and reach more customers with ease.</p>
+                   <a href="https://demo.nayaapaisa.com/my-account-2/account-migration/" class="refer-btn">
+        Become a Vendor
+    </a>
+        </div>
+
+    </div>
+</div>
+ 
+<script>
+function filterProducts(type, btn = null) {
+
+    // Active button handling
+    document.querySelectorAll(".category-btn").forEach(b =>
+        b.classList.remove("active")
+    );
+    if (btn) btn.classList.add("active");
+
+    // Product filter
+    document.querySelectorAll(".product").forEach(product => {
+        product.style.display =
+            (type === "all" || product.dataset.type === type)
+                ? "block"
+                : "none";
+    });
+
+    // Shop More logic
+    const shopWrapper = document.getElementById("shopMoreWrapper");
+    const shopLink = document.getElementById("shopMoreLink");
+
+    shopWrapper.style.display = "block"; // always visible
+
+    if (type === "used") {
+        shopLink.href = "https://demo.nayaapaisa.com/product-category/used/";
+        shopLink.innerText = "Shop More Used Products →";
+    }
+    else if (type === "unsold") {
+        shopLink.href = "https://demo.nayaapaisa.com/product-category/unsold/";
+        shopLink.innerText = "Shop More Unsold Products →";
+    }
+    else if (type === "new") {
+        shopLink.href = "https://demo.nayaapaisa.com/product-category/new/";
+        shopLink.innerText = "Shop More New Products →";
+    }
+    else {
+        // ALL (homepage default)
+        shopLink.href = "https://demo.nayaapaisa.com/product-category/new/";
+        shopLink.innerText = "Shop More Products →";
+    }
+}
+
+// 🔥 FORCE LOAD ON HOMEPAGE
+document.addEventListener("DOMContentLoaded", function () {
+    const allBtn = document.querySelector('.category-btn[data-type="all"]');
+    filterProducts("all", allBtn);
+});
+</script>
+
+</body>
+</html>
